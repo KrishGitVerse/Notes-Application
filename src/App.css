@@ -1,38 +1,364 @@
-.App {
+/* Reset default styles for consistency */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+body {
+  background-color: #f0f2f5;
+  color: #333;
+}
+
+/* App Container */
+.app {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 280px;
+  padding: 15px;
+  background-color: #ffffff;
+  border-right: 1px solid #e0e0e0;
+  overflow-y: auto;
+  transition: box-shadow 0.3s ease;
+}
+
+.sidebar:hover {
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.sidebar input:focus {
+  border-color: #4a90e2;
+}
+
+.sidebar button {
+  width: 100%;
+  padding: 8px;
+  background-color: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.sidebar button:hover {
+  background-color: #357abd;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  margin: 5px 0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.sidebar li:hover {
+  background-color: #f5f5f5;
+}
+
+.sidebar li.selected {
+  background-color: #e6f0fa;
+  color: #4a90e2;
+  font-weight: 500;
+}
+
+.pin {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+/* Editor */
+.editor {
+  flex: 1;
+  padding: 20px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor input {
+  margin-bottom: 15px;
+  padding: 8px;
+  font-size: 24px;
+  border: none;
+  border-bottom: 2px solid #ccc;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.editor input:focus {
+  border-color: #4a90e2;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  background-color: #f8f9fa;
+  padding: 8px;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.toolbar button {
+  background: none;
+  border: none;
+  padding: 5px 10px;
+  margin: 0 5px;
+  color: #666;
+  cursor: pointer;
+  font-size: 16px;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.toolbar button:hover {
+  color: #4a90e2;
+  background-color: #e6f0fa;
+  border-radius: 4px;
+}
+
+.toolbar select {
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Content Editor */
+.content {
+  flex: 1;
+  border: 1px solid #e0e0e0;
+  padding: 15px;
+  overflow-y: auto;
+  min-height: 300px;
+  background-color: #fff;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.content:focus-within {
+  box-shadow: 0 0 5px rgba(74, 144, 226, 0.5);
+}
+
+/* AI Features */
+.ai-features {
+  margin-top: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ai-features button {
+  padding: 8px 12px;
+  background-color: #2ecc71;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.ai-features button:hover {
+  background-color: #27ae60;
+}
+
+.ai-features p {
+  margin: 0;
+  padding: 8px 12px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  flex: 1;
+  font-size: 14px;
+}
+
+/* Bottom Action Buttons (Pin, Delete, Encrypt) */
+.editor-actions {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.editor-actions button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.editor-actions .pin-btn {
+  background-color: #f39c12;
+  color: #fff;
+}
+
+.editor-actions .pin-btn:hover {
+  background-color: #e67e22;
+  transform: translateY(-1px);
+}
+
+.editor-actions .delete-btn {
+  background-color: #e74c3c;
+  color: #fff;
+}
+
+.editor-actions .delete-btn:hover {
+  background-color: #c0392b;
+  transform: translateY(-1px);
+}
+
+.editor-actions .encrypt-btn,
+.editor-actions .remove-encrypt-btn {
+  background-color: #8e44ad;
+  color: #fff;
+}
+
+.editor-actions .encrypt-btn:hover,
+.editor-actions .remove-encrypt-btn:hover {
+  background-color: #9b59b6;
+  transform: translateY(-1px);
+}
+
+/* Glossary and Error Styling */
+.glossary {
+  background-color: #fff3cd;
+  padding: 2px 4px;
+  border-radius: 3px;
+  cursor: help;
+  position: relative;
+}
+
+.glossary:hover::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  padding: 5px;
+  background-color: #333;
+  color: #fff;
+  border-radius: 3px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.error {
+  text-decoration: underline wavy red;
+  cursor: help;
+  position: relative;
+}
+
+.error:hover::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  padding: 5px;
+  background-color: #e74c3c;
+  color: #fff;
+  border-radius: 3px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+/* Password Modal */
+.password-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.password-modal input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+.password-modal button {
+  padding: 8px 15px;
+  background-color: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.password-modal button:hover {
+  background-color: #357abd;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .app {
+    flex-direction: column;
   }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+  .sidebar {
+    width: 100%;
+    max-height: 250px;
+    border-right: none;
+    border-bottom: 1px solid #e0e0e0;
   }
-  to {
-    transform: rotate(360deg);
+  .sidebar:hover {
+    box-shadow: none;
+  }
+  .editor {
+    padding: 10px;
+  }
+  .toolbar {
+    flex-wrap: wrap;
+  }
+  .ai-features {
+    flex-direction: column;
+  }
+  .editor-actions {
+    flex-direction: column;
+  }
+  .editor-actions button {
+    width: 100%;
   }
 }
